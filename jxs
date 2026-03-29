@@ -1,0 +1,137 @@
+import React, { useState } from 'react';
+import { 
+  View, Text, StyleSheet, TouchableOpacity, SafeAreaView, 
+  ScrollView, Image, StatusBar, TextInput, Alert 
+} from 'react-native';
+
+export default function TikTokFullClone() {
+  const [balance, setBalance] = useState(0);
+
+  const CoinCard = ({ coins, price }) => (
+    <TouchableOpacity 
+      style={styles.card} 
+      onPress={() => setBalance(prev => prev + parseInt(coins.replace(',', '')))}
+    >
+      <View style={styles.coinRow}>
+        <Text style={styles.coinIcon}>🪙</Text>
+        <Text style={styles.coinAmt}>{coins}</Text>
+      </View>
+      <Text style={styles.priceText}>{price}</Text>
+    </TouchableOpacity>
+  );
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" />
+      
+      {/* 1. TOP NAV BAR (Matches your photo exactly) */}
+      <View style={styles.navBar}>
+        <Text style={styles.navClose}>✕</Text>
+        <Text style={styles.navTitle} numberOfLines={1}>TikTok Coins: Buy and recharge Co...</Text>
+        <View style={styles.navIcons}>
+          <Text style={styles.iconText}>🔗</Text>
+          <Text style={styles.iconText}>⋮</Text>
+        </View>
+      </View>
+
+      {/* 2. THE GREEN SECURE BANNER */}
+      <View style={styles.secureBanner}>
+        <Text style={styles.secureText}>🛡️ Secure payment ❯</Text>
+      </View>
+
+      <ScrollView contentContainerStyle={styles.scroll}>
+        {/* 3. LOGO & HEADER SECTION */}
+        <View style={styles.header}>
+          <View style={{flex: 1}}>
+            <Text style={styles.titleText}>TikTok Coins</Text>
+            <Text style={styles.subText}>
+              Save around <Text style={{color: '#FE2C55', fontWeight: 'bold'}}>25%</Text> with a lower third-party service fee.
+            </Text>
+          </View>
+          {/* TikTok Logo Positioned exactly like the photo */}
+          <Image 
+            source={{uri: 'https://cdn.pixabay.com/photo/2021/06/15/12/28/tiktok-6338430_1280.png'}} 
+            style={styles.logo} 
+          />
+        </View>
+
+        {/* 4. THE COIN GRID */}
+        <View style={styles.grid}>
+          <CoinCard coins="30" price="GHS 4.1" />
+          <CoinCard coins="350" price="GHS 47.85" />
+          <CoinCard coins="700" price="GHS 95.65" />
+          <CoinCard coins="1,400" price="GHS 191.25" />
+          <CoinCard coins="3,500" price="GHS 478.05" />
+          <TouchableOpacity style={styles.card}>
+            <Text style={styles.coinAmt}>Custom</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* 5. RED ACTION BUTTON */}
+        <TouchableOpacity style={styles.redButton}>
+          <Text style={styles.redButtonText}>Log in to get Coins</Text>
+        </TouchableOpacity>
+
+        {/* 6. BALANCE TRACKER (For the Demo) */}
+        <View style={styles.demoBox}>
+           <Text style={styles.demoLabel}>Demo Balance</Text>
+           <Text style={styles.demoVal}>🪙 {balance.toLocaleString()}</Text>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#FFF' },
+  // Nav Bar Styles
+  navBar: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    paddingHorizontal: 15, 
+    paddingVertical: 12, 
+    borderBottomWidth: 0.5, 
+    borderColor: '#EEE' 
+  },
+  navClose: { fontSize: 22, marginRight: 20, color: '#000' },
+  navTitle: { flex: 1, fontSize: 16, fontWeight: '500', color: '#000' },
+  navIcons: { flexDirection: 'row', gap: 15 },
+  iconText: { fontSize: 20 },
+  
+  // Secure Banner Styles
+  secureBanner: { backgroundColor: '#F0F9F4', padding: 8, alignItems: 'center' },
+  secureText: { color: '#27AE60', fontSize: 13, fontWeight: '600' },
+  
+  // Content Styles
+  scroll: { padding: 20 },
+  header: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 25 },
+  titleText: { fontSize: 34, fontWeight: '900', color: '#000', letterSpacing: -0.5 },
+  subText: { fontSize: 15, color: '#666', marginTop: 8, lineHeight: 20 },
+  logo: { width: 65, height: 65, resizeMode: 'contain' },
+  
+  // Grid Styles
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  card: { 
+    width: '31%', 
+    backgroundColor: '#F8F8F8', 
+    borderRadius: 8, 
+    paddingVertical: 18, 
+    alignItems: 'center', 
+    marginBottom: 12,
+    borderWidth: 1, 
+    borderColor: '#F0F0F0'
+  },
+  coinRow: { flexDirection: 'row', alignItems: 'center' },
+  coinIcon: { fontSize: 14, marginRight: 4 },
+  coinAmt: { fontSize: 17, fontWeight: 'bold' },
+  priceText: { fontSize: 12, color: '#888', marginTop: 4 },
+  
+  // Button Styles
+  redButton: { backgroundColor: '#FE2C55', padding: 16, borderRadius: 4, alignItems: 'center', marginTop: 10 },
+  redButtonText: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
+  
+  // Demo Balance Box
+  demoBox: { marginTop: 40, alignItems: 'center', borderTopWidth: 1, borderColor: '#EEE', paddingTop: 20 },
+  demoLabel: { color: '#999', fontSize: 12, textTransform: 'uppercase' },
+  demoVal: { fontSize: 28, fontWeight: 'bold', color: '#000' }
+});
